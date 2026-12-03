@@ -723,7 +723,7 @@ $settings['update_free_access'] = FALSE;
  *
  * @see https://www.drupal.org/node/3537128
  */
-# $settings['enable_html5_validation'] = TRUE;
+$settings['enable_html5_validation'] = FALSE;
 
 /**
  * Load services definition file.
@@ -808,7 +808,10 @@ if ($drupal_environment === 'local') {
  *
  * @see https://www.drupal.org/docs/installing-drupal/trusted-host-settings
  */
-# $settings['trusted_host_patterns'] = [];
+$settings['trusted_host_patterns'] = [
+  '^omd\\.app\\.cloud\\.gov$',
+  '^omd\\.lndo\\.site$',
+];
 
 /**
  * The default list of directories that will be ignored by Drupal's file API.
@@ -967,6 +970,9 @@ if ($vcap_services !== FALSE) {
       'port' => $db['port'],
       'driver' => 'mysql',
       'prefix' => '',
+      'init_commands' => [
+        'isolation_level' => 'SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED',
+      ],
     ];
   }
 
@@ -991,6 +997,9 @@ elseif (getenv('LANDO_INFO') !== FALSE) {
     'port' => '3306',
     'driver' => 'mysql',
     'prefix' => '',
+    'init_commands' => [
+      'isolation_level' => 'SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED',
+    ],
   ];
   
   // Override s3fs locally to fall back to the local public file system
