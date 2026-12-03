@@ -39,6 +39,7 @@ module:
   paragraphs_type_permissions: 0
   path: 0
   path_alias: 0
+  s3fs: 0
   smart_date: 0
   smart_date_recur: 0
   storybook: 0
