@@ -981,6 +981,9 @@ if ($vcap_services !== FALSE) {
     $s3 = $vcap['s3'][0]['credentials'];
     $config['s3fs.settings']['bucket'] = $s3['bucket'];
     $config['s3fs.settings']['region'] = $s3['region'];
+    $config['s3fs.settings']['hostname'] = 'https://' . $s3['fips_endpoint'];
+    $config['s3fs.settings']['use_customhost'] = TRUE;
+    $config['s3fs.settings']['use_cname'] = TRUE;
     $config['s3fs.settings']['use_instance_profile'] = FALSE;
     $settings['s3fs.access_key'] = $s3['access_key_id'];
     $settings['s3fs.secret_key'] = $s3['secret_access_key'];
