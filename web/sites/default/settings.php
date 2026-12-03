@@ -984,6 +984,9 @@ if ($vcap_services !== FALSE) {
     $config['s3fs.settings']['use_instance_profile'] = FALSE;
     $settings['s3fs.access_key'] = $s3['access_key_id'];
     $settings['s3fs.secret_key'] = $s3['secret_access_key'];
+    $settings['s3fs.use_s3_for_public'] = TRUE;
+    $settings['s3fs.use_s3_for_private'] = FALSE;
+    $settings['s3fs.upload_as_private'] = TRUE;
   }
 } 
 // 2. LANDO LOCAL ENVIRONMENT
