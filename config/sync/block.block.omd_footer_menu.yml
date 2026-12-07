@@ -1,4 +1,4 @@
-uuid: 952aced1-7b6d-46e2-9163-b76bc4ed5ddd
+uuid: e399f841-92e2-4e6f-a74e-5820bed0be37
 langcode: en
 status: true
 dependencies:
@@ -7,11 +7,9 @@ dependencies:
   module:
     - system
   theme:
-    - uswds_base
-_core:
-  default_config_hash: fe18X2hTQjshk7BVrSy8SiJPuRZKzP3KTKc5puymUOc
-id: uswds_base_footer
-theme: uswds_base
+    - omd
+id: omd_footer_menu
+theme: omd
 region: footer_menu
 weight: 0
 provider: null
@@ -22,6 +20,6 @@ settings:
   label_display: '0'
   provider: system
   level: 1
-  depth: 0
-  expand_all_items: false
+  depth: 2
+  expand_all_items: true
 visibility: {  }
