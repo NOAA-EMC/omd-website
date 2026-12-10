@@ -34,6 +34,14 @@ configuration loads `development.services.yml`, which enables Twig debugging.
 Twig debugging stays disabled for `dev`, `staging`, and `main`. Drupal fails
 early if a cloud.gov app has no `DRUPAL_ENV` or the value is invalid.
 
+### Local settings
+
+Shared Cloud.gov and Drupal bootstrap settings belong in the version-controlled
+`web/sites/default/settings.php`. Workstation-only overrides belong in
+`web/sites/default/settings.local.php`, which Git ignores and Drupal loads
+last when present. Keep `settings.php` read-only locally except while making a
+deliberate, committed shared change.
+
 ### Deploy code
 
 ```shell
