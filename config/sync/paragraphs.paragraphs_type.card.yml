@@ -1,0 +1,10 @@
+uuid: 462fb7ea-ecbf-4735-ac42-1d5df9f38d12
+langcode: en
+status: true
+dependencies: {  }
+id: card
+label: Card
+icon_uuid: null
+icon_default: null
+description: 'Image card with heading and destination link.'
+behavior_plugins: {  }

@@ -1,0 +1,11 @@
+{% set image_media = paragraph.field_card_image.entity ?? null %}
+{% set image_file = image_media ? image_media.field_media_image.entity : null %}
+{% set card_link = paragraph.field_card_link.0 ?? null %}
+
+{{ include('omd:card', {
+  heading: paragraph.field_card_heading.value|default(''),
+  link_label: card_link and card_link.title ? card_link.title : 'Read more',
+  link_url: card_link ? card_link.url : '',
+  image_src: image_file ? file_url(image_file.uri.value) : '',
+  image_alt: image_media and image_media.field_media_image.alt ? image_media.field_media_image.alt : ''
+}, false) }}

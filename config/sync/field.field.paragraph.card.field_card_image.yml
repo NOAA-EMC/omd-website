@@ -1,0 +1,29 @@
+uuid: 92847879-3c1d-4554-9eb7-1697ce2e15ce
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.image
+    - field.storage.paragraph.field_card_image
+    - paragraphs.paragraphs_type.card
+id: paragraph.card.field_card_image
+field_name: field_card_image
+entity_type: paragraph
+bundle: card
+label: Image
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,10 @@
+uuid: 9ad1d05b-9be2-4d9f-8b63-6a1fc8c09a1a
+langcode: en
+status: true
+dependencies: {  }
+id: card_group
+label: 'Card Group'
+icon_uuid: null
+icon_default: null
+description: 'A responsive group of linked image cards.'
+behavior_plugins: {  }

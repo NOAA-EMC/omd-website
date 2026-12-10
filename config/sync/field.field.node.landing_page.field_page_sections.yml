@@ -7,6 +7,7 @@ dependencies:
     - node.type.landing_page
     - paragraphs.paragraphs_type.dynamic_content
     - paragraphs.paragraphs_type.featured_focus
+    - paragraphs.paragraphs_type.card_group
   module:
     - entity_reference_revisions
 id: node.landing_page.field_page_sections
@@ -25,6 +26,7 @@ settings:
     target_bundles:
       dynamic_content: dynamic_content
       featured_focus: featured_focus
+      card_group: card_group
     negate: 0
     target_bundles_drag_drop:
       dynamic_content:
@@ -40,6 +42,11 @@ settings:
       section:
         weight: 5
         enabled: false
+        lower_limit: 0
+        upper_limit: 0
+      card_group:
+        weight: 6
+        enabled: true
         lower_limit: 0
         upper_limit: 0
 field_type: entity_reference_revisions
