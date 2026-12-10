@@ -1,0 +1,29 @@
+{% set card_items = paragraph.field_group_cards %}
+
+<section{{ attributes.addClass(['paragraph', 'paragraph--type-card-group']) }}>
+  {% if paragraph.field_card_group_heading.value %}
+    <h2>{{ paragraph.field_card_group_heading.value }}</h2>
+  {% endif %}
+
+  {% if card_items|length %}
+    <ul class="usa-card-group">
+      {% for item in card_items %}
+        {% set card = item.entity %}
+        {% set image_media = card.field_card_image.entity ?? null %}
+        {% set image_file = image_media ? image_media.field_media_image.entity : null %}
+        {% set card_link = card.field_card_link.0 ?? null %}
+
+        <li class="usa-card usa-card-group-item">
+          {{ include('omd:card', {
+            card_variant: 'card-group',
+            heading: card.field_card_heading.value|default(''),
+            link_label: card_link and card_link.title ? card_link.title : 'Read more',
+            link_url: card_link ? card_link.url : '',
+            image_src: image_file ? file_url(image_file.uri.value) : '',
+            image_alt: image_media and image_media.field_media_image.alt ? image_media.field_media_image.alt : ''
+          }, false) }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>

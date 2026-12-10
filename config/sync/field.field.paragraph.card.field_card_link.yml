@@ -1,0 +1,23 @@
+uuid: 67337321-6571-4592-9d44-6fe38ddbc1af
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_card_link
+    - paragraphs.paragraphs_type.card
+  module:
+    - link
+id: paragraph.card.field_card_link
+field_name: field_card_link
+entity_type: paragraph
+bundle: card
+label: Link
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

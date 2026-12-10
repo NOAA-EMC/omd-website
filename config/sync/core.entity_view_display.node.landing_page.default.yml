@@ -3,12 +3,12 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.node.landing_page.field_page_sections
     - field.field.node.landing_page.field_hero_body
     - field.field.node.landing_page.field_hero_call_to_action
     - field.field.node.landing_page.field_hero_call_to_action_link
     - field.field.node.landing_page.field_hero_heading
     - field.field.node.landing_page.field_hero_image
+    - field.field.node.landing_page.field_page_sections
     - node.type.landing_page
   module:
     - entity_reference_revisions

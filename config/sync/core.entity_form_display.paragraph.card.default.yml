@@ -1,0 +1,43 @@
+uuid: dfd29903-f9ae-4fb8-854b-26f8d9c09134
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.card.field_card_heading
+    - field.field.paragraph.card.field_card_image
+    - field.field.paragraph.card.field_card_link
+    - paragraphs.paragraphs_type.card
+  module:
+    - link
+    - media_library
+id: paragraph.card.default
+targetEntityType: paragraph
+bundle: card
+mode: default
+content:
+  field_card_heading:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_card_image:
+    type: media_library_widget
+    weight: 1
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_card_link:
+    type: link_default
+    weight: 2
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true
