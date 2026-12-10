@@ -7,7 +7,6 @@ dependencies:
   module:
     - filter
     - media
-    - paragraphs_type_permissions
     - system
 _core:
   default_config_hash: Tus1ZTNXKIOnrennR1hnTbc7wUPBXHTUm5UdCpEhJSk
@@ -19,4 +18,3 @@ permissions:
   - 'access content'
   - 'use text format restricted_html'
   - 'view media'
-  - 'view paragraph content featured_focus'
