@@ -983,7 +983,9 @@ if ($vcap_services !== FALSE) {
     $config['s3fs.settings']['region'] = $s3['region'];
     $config['s3fs.settings']['hostname'] = 'https://' . $s3['fips_endpoint'];
     $config['s3fs.settings']['use_customhost'] = TRUE;
-    $config['s3fs.settings']['use_cname'] = TRUE;
+    // Cloud.gov provides an S3 endpoint, not a browser-facing file CNAME.
+    // Keep CNAME mode disabled so S3FS generates the bucket URL.
+    $config['s3fs.settings']['use_cname'] = FALSE;
     $config['s3fs.settings']['use_instance_profile'] = FALSE;
     $settings['s3fs.access_key'] = $s3['access_key_id'];
     $settings['s3fs.secret_key'] = $s3['secret_access_key'];

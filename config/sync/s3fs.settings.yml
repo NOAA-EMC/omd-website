@@ -3,7 +3,7 @@ _core:
 credentials_file: ''
 bucket: cg-d49bfc2e-bafd-44dd-85bb-1cd793977401
 region: us-gov-west-1
-use_cname: true
+use_cname: false
 domain_root: none
 use_customhost: true
 hostname: 'https://s3-fips.us-gov-west-1.amazonaws.com'
