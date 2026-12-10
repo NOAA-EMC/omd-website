@@ -933,10 +933,6 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
  *
  * Keep this code block at the end of this file to take full effect.
  */
-#
-# if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
-#   include $app_root . '/' . $site_path . '/settings.local.php';
-# }
 
 # DEFAULT DB CONFIGURATION
 // $databases['default']['default'] = array (
@@ -1013,4 +1009,10 @@ elseif (getenv('LANDO_INFO') !== FALSE) {
   // Override s3fs locally to fall back to the local public file system
   $config['s3fs.settings']['use_s3_for_public'] = FALSE;
   $config['s3fs.settings']['use_s3_for_private'] = FALSE;
+}
+
+// Keep local-only overrides out of version control and apply them last.
+$settings_local = $app_root . '/' . $site_path . '/settings.local.php';
+if (file_exists($settings_local)) {
+  include $settings_local;
 }
