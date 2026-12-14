@@ -15,7 +15,8 @@
     @include u-position("absolute");
     inset: 0;
 
-    img {
+    img,
+    video {
       @include u-display("block");
       @include u-width("full");
       @include u-height("full");
@@ -26,6 +27,13 @@
   .usa-hero__wrapper {
     @include u-position("relative");
     @include u-width("full");
+  }
+
+  .usa-hero__video-toggle {
+    @include u-position("absolute");
+    @include u-bottom(2);
+    @include u-right(2);
+    z-index: 1;
   }
 
   .usa-hero__callout {
