@@ -5,8 +5,12 @@
 {% set call_to_action_label = call_to_action_label|default('') %}
 {% set call_to_action_url = call_to_action_url|default('') %}
 {% set variant = variant|default('default') %}
+{% set text_color = text_color|default('black') %}
+{% if text_color not in ['black', 'white'] %}
+  {% set text_color = 'black' %}
+{% endif %}
 
-{% set section_classes = 'usa-hero' %}
+{% set section_classes = 'usa-hero usa-hero--text-' ~ text_color %}
 {% if variant == 'contained' %}
 	{% set section_classes = section_classes ~ ' usa-hero--contained' %}
 {% endif %}

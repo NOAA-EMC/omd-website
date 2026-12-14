@@ -40,12 +40,24 @@
     @include u-maxw(tablet);
     @include u-padding(0);
     @include u-bg("transparent");
-    @include u-color("primary-darker");
   }
 
   .usa-hero__heading {
     @include u-maxw(mobile);
-    @include u-color("primary-darker");
+  }
+
+  &.usa-hero--text-black {
+    .usa-hero__callout,
+    .usa-hero__heading {
+      @include u-color("black");
+    }
+  }
+
+  &.usa-hero--text-white {
+    .usa-hero__callout,
+    .usa-hero__heading {
+      @include u-color("white");
+    }
   }
   // Contained Variant Styles
   &.usa-hero--contained {

@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.landing_page.field_hero_call_to_action_link
     - field.field.node.landing_page.field_hero_heading
     - field.field.node.landing_page.field_hero_image
+    - field.field.node.landing_page.field_hero_text_color
     - field.field.node.landing_page.field_page_sections
     - node.type.landing_page
   module:
@@ -57,6 +58,12 @@ content:
     region: content
     settings:
       media_types: {  }
+    third_party_settings: {  }
+  field_hero_text_color:
+    type: options_select
+    weight: 6
+    region: content
+    settings: {  }
     third_party_settings: {  }
   field_page_sections:
     type: paragraphs
