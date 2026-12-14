@@ -14,8 +14,8 @@ cdn_custom_css_min: ''
 cdn_custom_js: ''
 cdn_custom_js_min: ''
 uswds_header_style: extended
-uswds_header_mega: 0
-uswds_header_mega_display_second: 0
+uswds_header_mega: 1
+uswds_header_mega_display_second: 1
 uswds_government_banner: 1
 uswds_footer_style: big
 uswds_footer_agency: 1

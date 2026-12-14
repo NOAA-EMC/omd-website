@@ -3,6 +3,7 @@ assets:
   css:
     theme:
       assets/css/styles.css: {}
+      components/navigation/navigation.css: {}
   js:
     assets/uswds/js/uswds-init.min.js: {}
     assets/uswds/js/uswds.min.js: {}
