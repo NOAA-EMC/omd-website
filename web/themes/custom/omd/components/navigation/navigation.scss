@@ -1,0 +1,39 @@
+@use "uswds-core" as *;
+
+// Consolidated primary-navigation mega menu.
+#omd-primary-mega-menu {
+  background-color: color("primary-darker");
+
+  .usa-nav__submenu-heading {
+    border-bottom: 1px solid #ffbc78;
+    color: color("white");
+    display: block;
+    font-size: font-size("sans", "lg");
+    font-weight: font-weight("bold");
+    padding-bottom: units(1);
+  }
+
+  .usa-list a,
+  .usa-list a:visited {
+    color: color("white");
+  }
+
+  .omd-primary-mega-menu__featured-links {
+    border-top: 1px solid #ffbc78;
+    display: flex;
+    flex-wrap: wrap;
+    gap: units(3);
+    margin-top: units(4);
+  }
+
+  .omd-primary-mega-menu__featured-link,
+  .omd-primary-mega-menu__featured-link:visited {
+    color: color("white");
+    font-size: font-size("sans", "lg");
+    font-weight: font-weight("bold");
+  }
+
+  .omd-primary-mega-menu__featured-link:hover {
+    color: color("base-lighter");
+  }
+}

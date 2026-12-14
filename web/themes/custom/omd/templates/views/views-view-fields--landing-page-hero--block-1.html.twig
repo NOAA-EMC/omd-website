@@ -6,14 +6,20 @@
 #}
 {% set node = row._entity %}
 {% set hero_image_uri = null %}
-{% if node.field_hero_image.entity and node.field_hero_image.entity.field_media_image.entity %}
-  {% set hero_image_uri = node.field_hero_image.entity.field_media_image.entity.uri.value %}
+{% set hero_video_uri = null %}
+{% set hero_media = node.field_hero_image.entity ?? null %}
+{% if hero_media and hero_media.field_media_video_file.entity %}
+  {% set hero_video_uri = hero_media.field_media_video_file.entity.uri.value %}
+{% elseif hero_media and hero_media.field_media_image.entity %}
+  {% set hero_image_uri = hero_media.field_media_image.entity.uri.value %}
 {% endif %}
 
 {{ include('omd:hero-callout', {
   hero_heading: node.field_hero_heading.value|default(node.label),
-  hero_image_uri: hero_image_uri,
-  hero_body: node.field_hero_body.value,
-  call_to_action_label: node.field_hero_call_to_action.value,
+  hero_image_uri: hero_image_uri|default(''),
+  hero_video_uri: hero_video_uri|default(''),
+  hero_body: node.field_hero_body.value|default(''),
+  text_color: node.field_hero_text_color.value|default('black'),
+  call_to_action_label: node.field_hero_call_to_action.value|default(''),
   call_to_action_url: '#'
 }, false) }}

@@ -1,0 +1,58 @@
+{#
+/**
+ * @file
+ * Primary navigation rendered as one consolidated mega menu.
+ *
+ * The top-level links are intentionally displayed as headings. Their children
+ * remain the navigable links in each column.
+ */
+#}
+{% import _self as menus %}
+
+{% if items %}
+  <ul class="usa-nav__primary usa-accordion">
+    <li class="usa-nav__primary-item">
+      <button type="button" class="usa-accordion__button usa-nav__link" aria-expanded="false" aria-controls="omd-primary-mega-menu">
+        <span>{{ 'Menu'|t }}</span>
+      </button>
+
+      <div id="omd-primary-mega-menu" class="usa-nav__submenu usa-megamenu" hidden="">
+        <div class="grid-row grid-gap-4">
+          {% for section in items %}
+            {% if section.below %}
+              <div class="desktop:grid-col">
+                <div class="usa-nav__submenu-item">
+                  <span class="usa-nav__submenu-heading">{{ section.title }}</span>
+                  {{ menus.menu_links(section.below) }}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="omd-primary-mega-menu__featured-links">
+          {% for section in items %}
+            {% if not section.below %}
+              {{ link(section.title, section.url, create_attribute().addClass('omd-primary-mega-menu__featured-link')) }}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </li>
+  </ul>
+{% endif %}
+
+{% macro menu_links(items) %}
+  {% import _self as menus %}
+
+  {% if items %}
+    <ul class="usa-list usa-list--unstyled">
+      {% for item in items %}
+        <li>
+          {{ link(item.title, item.url) }}
+          {{ menus.menu_links(item.below) }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}

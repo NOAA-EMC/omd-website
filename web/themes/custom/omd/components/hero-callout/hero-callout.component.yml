@@ -15,6 +15,18 @@ props:
       type: string
       title: Hero image URI
       description: Original image file URI displayed behind the hero content.
+    hero_video_uri:
+      type: string
+      title: Hero video URI
+      description: Original video file URI displayed behind the hero content. Takes precedence over the hero image.
+    text_color:
+      type: string
+      title: Hero text color
+      description: Color used for the hero heading and body copy.
+      enum:
+        - black
+        - white
+      default: black
     call_to_action_label:
       type: string
       title: Call-to-action label

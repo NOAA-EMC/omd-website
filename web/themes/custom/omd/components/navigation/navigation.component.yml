@@ -1,0 +1,4 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Navigation
+description: Styling for the consolidated primary-navigation mega menu.
+status: stable

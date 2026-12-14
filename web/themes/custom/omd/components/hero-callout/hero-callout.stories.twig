@@ -5,8 +5,18 @@
   hero_heading: 'Office of Modeling and Development',
   hero_body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
   hero_image_uri: 'themes/custom/omd/assets/images/hero-callout-banner.png',
+  text_color: 'black',
   call_to_action_label: 'Explore our work',
   call_to_action_url: '/about'
+}, false) }}
+{% endstory %}
+
+{% story white_text with { name: 'White text' } %}
+{{ include('omd:hero-callout', {
+  hero_heading: 'Understanding our changing atmosphere',
+  hero_body: 'Discover the science and modeling behind the forecasts that help protect life and property.',
+  hero_image_uri: 'themes/custom/omd/assets/images/hero-callout-banner.png',
+  text_color: 'white'
 }, false) }}
 {% endstory %}
 

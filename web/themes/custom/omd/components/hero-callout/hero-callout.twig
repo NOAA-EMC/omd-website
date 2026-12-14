@@ -1,17 +1,28 @@
 {% set hero_heading = hero_heading|default('') %}
 {% set hero_image_uri = hero_image_uri|default(null) %}
+{% set hero_video_uri = hero_video_uri|default(null) %}
 {% set hero_body = hero_body|default('') %}
 {% set call_to_action_label = call_to_action_label|default('') %}
 {% set call_to_action_url = call_to_action_url|default('') %}
 {% set variant = variant|default('default') %}
+{% set text_color = text_color|default('black') %}
+{% if text_color not in ['black', 'white'] %}
+  {% set text_color = 'black' %}
+{% endif %}
 
-{% set section_classes = 'usa-hero' %}
+{% set section_classes = 'usa-hero usa-hero--text-' ~ text_color %}
 {% if variant == 'contained' %}
 	{% set section_classes = section_classes ~ ' usa-hero--contained' %}
 {% endif %}
 
 <section class="{{ section_classes }}" aria-label="{{ hero_heading }}">
-	{% if hero_image_uri %}
+  {% if hero_video_uri %}
+    <div class="usa-hero__media">
+      <video data-hero-video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="{{ file_url(hero_video_uri) }}" type="video/mp4">
+      </video>
+    </div>
+  {% elseif hero_image_uri %}
 		<div class="usa-hero__media" aria-hidden="true">
 			<img src="{{ file_url(hero_image_uri) }}" alt="" fetchpriority="high">
 		</div>
@@ -29,4 +40,7 @@
 			</div>
 		</div>
 	</div>
+  {% if hero_video_uri %}
+    <button class="usa-button usa-hero__video-toggle" type="button" data-hero-video-toggle aria-pressed="true">Pause video</button>
+  {% endif %}
 </section>
